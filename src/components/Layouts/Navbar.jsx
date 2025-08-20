@@ -137,7 +137,7 @@ const Navbar = () => {
     },
     { label: "Local", href: "/location", icon: <FaMapMarkerAlt /> },
     { label: "Groups", href: "/group", icon: <FaUsers /> },
-    { label: "V clips", href: "/vclips", icon: <FaVideo /> },
+    { label: "V clips", href: "/videoclips", icon: <FaVideo /> },
     { label: "Use App", href: "/useApp", icon: <FaMobileAlt /> },
   ];
   const menuItems = [

@@ -20,7 +20,7 @@ const menuItems = [
 const BottomMenu = () => {
   const [active,setActive]=useState("Home");
   return (
-    <div  className="fixed border-t border-gray-400 dark:border-gray-800 bottom-0 left-0 z-[2] right-0  bg-white dark:bg-gray-900 flex justify-around items-center p-2 md:hidden shadow-md">
+    <div  className="fixed border-t border-gray-400 dark:border-gray-800 bottom-0 left-0  right-0  bg-white dark:bg-gray-900 flex justify-around items-center p-2 md:hidden shadow-md">
     {menuItems.slice(0, 5).map((item, index) => (
       <Link key={index} to={item.path} className={`  ${active===item.name ? "text-blue-500" : "dark:text-gray-300 text-gray-600 "} `} onClick={()=> setActive(item.name)}>
         <div className="flex flex-col justify-center items-center">

@@ -24,6 +24,49 @@ body{
         dark:bg-gray-900 group-hover:dark:bg-gray-800;
     }
 }
+
+
+
+/* Hide the slider thumb unless hovered */
+.hide-thumb-unless-hover::-webkit-slider-thumb {
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.hide-thumb-unless-hover:hover::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+/* For Firefox */
+.hide-thumb-unless-hover::-moz-range-thumb {
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.hide-thumb-unless-hover:hover::-moz-range-thumb {
+  opacity: 1;
+}
+
+
+
+/* Tailwind-compatible styling */
+.volume-slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  background-color: white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  background-color: white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
   
 
 

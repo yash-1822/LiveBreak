@@ -41,13 +41,18 @@ const userSlice = createSlice({
     user: null,
     status: "idle", // "idle" | "loading" | "succeeded" | "failed"
     error: null,
+    userId:""
   },
   reducers: {
     clearUser: (state) => {
       state.user = null;
       state.status = "idle";
       state.error = null;
+      state.userId = "";
     },
+    setUserId:(state,action) => {
+      state.userId = action.payload;
+    }
   },
 
   // "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiaWQiOiI1ZmZkZTk4MmZkYjEzNTM2YjdjZDMwYzkifSwiY2VudGVyX2RhdGEiOnsidmlsbGFnZV9pZCI6IjVmZmRlOTNhNTI4YmViMzUyYWZiYmU2OCIsImlkIjoiNWZmZGU5MmI2NTYzZmQzNGM0NjdlZTc0IiwiZGVsaXZlcnlfY29zdCI6MjB9LCJpYXQiOjE3NDExNjUwNjMsImV4cCI6MTc3MjcwMTA2M30.FgETDSSNbvk4Z1JrnBt9NW5uDrI1XzdpQu1VnUhUFR0"
@@ -71,5 +76,5 @@ const userSlice = createSlice({
   },
 });
 
-export const { clearUser } = userSlice.actions;
+export const { clearUser,setUserId } = userSlice.actions;
 export default userSlice.reducer;

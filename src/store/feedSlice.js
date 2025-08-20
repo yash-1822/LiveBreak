@@ -6,18 +6,27 @@ const BASE_URL = import.meta.env.VITE_BASE_URL;
 // Fetch posts asynchronously
 export const fetchPosts = createAsyncThunk(
   "feed/fetchPosts",
-  async ({ page = 1 }, { getState }) => {
+  async ({ page = 1,post_id="",bookmarks=false,type="",last_id = "",tag_id="",category=""}, { getState }) => {
     try {
-      const response = await axios.post(`${BASE_URL}/common/feed`, {
-        post_id: "",
-        last_id: "",
-        type: "",
-        bookmarks: false,
-        tag_id: "",
+      const response = await axios.post("https://api.meebuddy.com/app/v5/news/feed", {
+        post_id,
+        last_id,
+        type,
+        bookmarks,
+        tag_id,
         posted_by: "",
+        category,
         isReporter: false,
         version: "new",
-      });
+      },
+      {
+          headers: {
+            "x-news-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuZXdzX3VzZXJfZGF0YSI6eyJpZCI6IjY4MzgwMDY2ZjJiMTdmM2RmNjRiNDYyNSJ9LCJpYXQiOjE3NDg1MDA1ODIsImV4cCI6MTc1MDkxOTc4Mn0.s4lLVnMHtFoV8LBdnPnpHnV2syJAAEyQ_M9GDMj_MVA",
+          },
+      }
+    );
+
+      console.log("FRom feedSlice fetchPosts method is called")
 
       const newPosts = response.data.data || [];
       const lastPost =
@@ -35,12 +44,50 @@ export const fetchPosts = createAsyncThunk(
   }
 );
 
+
+// export const fetchPosts = createAsyncThunk(
+//   "feed/fetchPosts",
+//   async ({ page = 1 }, { getState }) => {
+//     try {
+//       const response = await axios.post(${BASE_URL}/common/feed, {
+//         post_id: "",
+//         last_id: "",
+//         type: "",
+//         bookmarks: false,
+//         tag_id: "",
+//         posted_by: "",
+//         isReporter: false,
+//         version: "new",
+//       });
+
+//       console.log("FRom feedSlice fetchPosts method is called")
+
+//       const newPosts = response.data.data || [];
+//       const lastPost =
+//         newPosts.length > 0 ? newPosts[newPosts.length - 1]._id : "";
+
+//       return { posts: newPosts, lastPost, hasMore: newPosts.length > 0 };
+//     } catch (error) {
+//       return {
+//         posts: [],
+//         lastPost: "",
+//         hasMore: false,
+//         error: error.response?.data || "Failed to fetch posts",
+//       };
+//     }
+//   }
+// );
+
+
+
 // Add new async thunk for handling likes
 export const updatePostLike = createAsyncThunk(
   "feed/updatePostLike",
   async ({ post_id }, { rejectWithValue, getState }) => {
     try {
       const token = getState().auth.token;
+      console.log("post id is and token is:",post_id,token)
+
       if (!token) {
         return rejectWithValue("No authentication token found");
       }
@@ -52,9 +99,13 @@ export const updatePostLike = createAsyncThunk(
           version: "new",
         },
         {
+          // headers: {
+          //   "X-News-Token":
+          //     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuZXdzX3VzZXJfZGF0YSI6eyJpZCI6IjYyMzZiZWQ5NzcwNDlmMDM1MGQ5OWZmMyJ9LCJpYXQiOjE3NDExNDk1NTIsImV4cCI6MTc3MjY4NTU1Mn0.6zvHQznRR-VriD3Gd8iGxLkeLE1weqvM0Pl0t7ykaZE",
+          // },
           headers: {
             "X-News-Token":
-              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuZXdzX3VzZXJfZGF0YSI6eyJpZCI6IjYyMzZiZWQ5NzcwNDlmMDM1MGQ5OWZmMyJ9LCJpYXQiOjE3NDExNDk1NTIsImV4cCI6MTc3MjY4NTU1Mn0.6zvHQznRR-VriD3Gd8iGxLkeLE1weqvM0Pl0t7ykaZE",
+              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuZXdzX3VzZXJfZGF0YSI6eyJpZCI6IjY3NzBlYjUyOTY2ZDAxZTA0NTAzNmQ5NyJ9LCJpYXQiOjE3NDg4NDM5MzQsImV4cCI6MTc4MDM3OTkzNH0.FlwmGQGhBECAV9eCFhk6zHxdsO4bEqxTt7Ko6-u5ckQ",
           },
         }
       );
@@ -134,16 +185,32 @@ const feedSlice = createSlice({
   name: "feed",
   initialState: {
     posts: [],
+    selectedTab:"",
     loading: false,
     hasMore: true,
     error: null,
     page: 1,
+    modelOpen:null,
+    videoModelOpen:null,
+    selectedTab: {
+      id: "",
+      label: "Common",
+    },
   },
   reducers: {
-    clearFeed: (state) => {
+    clearFeed: (state,action) => {
       state.posts = [];
       state.hasMore = true;
       state.page = 1;
+    },
+    setModelOpen: (state, action) => {
+      state.modelOpen = action.payload;
+    },
+    setVideoModelOpen: (state, action) => {
+      state.videoModelOpen = action.payload;
+    },
+    setSelectedTab: (state, action) => {
+      state.selectedTab = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -201,5 +268,5 @@ const feedSlice = createSlice({
   },
 });
 
-export const { clearFeed } = feedSlice.actions;
+export const { clearFeed,setModelOpen,setSelectedTab,setVideoModelOpen } = feedSlice.actions;
 export default feedSlice.reducer;

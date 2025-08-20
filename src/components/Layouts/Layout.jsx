@@ -114,13 +114,16 @@ const Layout = ({ children }) => {
       <div>
         <BottomMenu />
       </div>
-      <div className="flex  justify-center w-screen lg:px-20 flex-row gap-4">
+
+
+
+      <div className="flex  justify-center  w-screen lg:px-20 flex-row gap-4">
         {/* Sidebar - Left (Sticky) */}
-        <div className="hidden md:block  w-1/4 h-[calc(100vh-30px)] sticky top-[10px]">
-          <div className="border border-zinc-700 rounded-md h-full overflow-hidden">
+        <div className="hidden md:block  w-1/4 h-[calc(100vh-105px)]  sticky top-[10px]">
+          <div className="border border-zinc-700 rounded-md">
             <div>
               {/* Desktop Side Menu */}
-              <div className="hidden w-full  md:flex h-[calc(100vh-70px)]  px-4 py-6 flex-col overflow-y-scroll  transition-all duration-300">
+              <div className="hidden w-full  md:flex h-[calc(100vh-105px)]  px-4 py-3  flex-col overflow-y-scroll  transition-all duration-300">
                 <div className="">
                   <ul>
                     {menuItems.map((item, index) => (
@@ -148,49 +151,22 @@ const Layout = ({ children }) => {
                     Post
                   </button>
                 </div>
-                {/* { user && (
-
-                <div className="flex flex-row items-center mt-6  gap-12 justify-between w-full">
-                  <div className="flex items-center gap-4 ">
-                    <img
-                      src="https://meebuddy.com/assets/img/meebuddy/slider/2.png"
-                      alt="User"
-                      className="rounded-full w-10 h-10"
-                    />
-                    <div>
-                      <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                        {user?.user?.data?.email}
-                      </p>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">
-                        {user?.user?.data?.mobile_num}
-                      </p>
-                    </div>
-                  </div>
-                  <div>
-                  <button
-                    onClick={toggleTheme}
-                    className="p-1 rounded-full bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-gray-100 hover:bg-gray-400 dark:hover:bg-gray-600 transition-all"
-                  >
-                    {theme === "light" ? "🌙" : "☀️"}
-                  </button>
-                  </div>
-                </div>
-                )} */}
               </div>
             </div>
           </div>
         </div>
         {/* children */}
-        <div className="w-full md:w-2/4 flex flex-col p-2 mt-2 mb-10 sticky top-[10px]">
+        <div className="w-full md:w-2/4 flex flex-col md:px-3  sticky top-[10px] h-[calc(100vh-100px)] overflow-y-scroll">
           {/* <Breadcrumb /> */}
           {children}
         </div>
-        <div className="hidden md:block w-1/4 h-[calc(100vh-30px)] sticky top-[10px]">
-          <div className="border border-zinc-700 rounded-md h-full overflow-hidden">
+        <div className="hidden md:block w-1/4 h-[calc(100vh-105px)]  ">
+          <div className="rounded-md h-full overflow-hidden ">
             <Trending />
           </div>
         </div>
       </div>
+      
 
       {isLanguageModalOpen && (
         <Model

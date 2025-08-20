@@ -3,7 +3,7 @@ import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import axios from "axios";
 import { toast } from "react-hot-toast";
-import { useDispatch } from "react-redux";
+import { useDispatch,useSelector } from "react-redux";
 import { setToken, setNewsToken } from "../store/authSlice";
 import { fetchUser } from "../store/userSlice";
 import { Link } from "react-router-dom";
@@ -11,10 +11,13 @@ import { useNavigate } from "react-router-dom";
 import { IoMdSkipForward } from "react-icons/io";
 import Model from "../components/shadcnui/Model";
 import LocationSelector from "./LocationSelector";
+import { setUserId } from "../store/userSlice";
+
 function Signin() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [skip, setSkip] = useState(false);
+  const userId = useSelector((state) => state.user.userId)
   const BASE_URL = import.meta.env.VITE_BASE_URL;
   const [formData, setFormData] = useState({
     phone: "",
@@ -22,6 +25,8 @@ function Signin() {
   });
 
   const [loading, setLoading] = useState(false);
+  console.log("userId is ",userId);
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -77,9 +82,13 @@ function Signin() {
             }
           );
 
+          console.log("newsTOkenIs",newsResponse.data.token)
+
           if (newsResponse.data && newsResponse.data.token) {
             console.log(newsResponse.data.token);
             dispatch(setNewsToken(newsResponse.data.token));
+            //It should be changed
+            localStorage.setItem("userId", newsResponse.data.data._id);
           }
         } catch (newsError) {
           console.error("News Authorization Error:", newsError);

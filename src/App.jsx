@@ -33,6 +33,10 @@ import BookMarks from './Pages/BookMarks/BookMarks'
 import FeedPage from './Pages/Feed/FeedPage'
 import VclipsPage from './Pages/Vclips/VclipsPage'
 import { Book } from "lucide-react";
+import Feed from "./components/feed/Feed";
+import Suggestions from "./Pages/Groups/Suggestions";
+import CommunityData from "./Pages/Groups/CommunityData";
+import Communities from "./Pages/Groups/Communities";
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
@@ -47,6 +51,13 @@ const App = () => {
   const dispatch = useDispatch();
   const { user, status, error } = useSelector((state) => state.user);
   const token = useSelector((state) => state.auth.token);
+    const newsToken = useSelector((state) => state.auth.newsToken);
+
+  console.log("newsToken is:",newsToken);
+
+
+  console.log("usere details are:",user);
+
 
   useEffect(() => {
     if (token) {
@@ -87,12 +98,19 @@ const App = () => {
           <Route path="/quizes" element={<Quizzes />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/posters" element={<Posters />} />
-          <Route path="/bookmarks" element={<BookMarks />} />
+          {/* <Route path="/bookmarks" element={<BookMarks />} /> */}
           <Route path="/postnews" element={<PostNews />} />
           <Route path="/feed" element={<FeedPage />} />
-          <Route path="/vclips" element={<VclipsPage />} />
+          <Route path="/videoclips" element={<FeedPage />} />
           <Route path="/testresult/:id" element={<TestResult />} />
           <Route path="/*" element={<NotFound />} />
+          <Route path="/tag/:id" element={<FeedPage/>}/>
+          <Route path="/post/:postId" element={<FeedPage/>}/>
+          <Route path="/bookmarks" element={<FeedPage/>}/>
+          <Route path="/news/all-suggested-communities" element={<Suggestions/>}/>
+          <Route path="/group/:communityId" element={<CommunityData/>}/>
+          <Route path="/news/all-communities" element={<Communities/>}/>
+          
         </Routes>
       </BrowserRouter>
     </div>

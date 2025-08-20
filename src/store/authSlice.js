@@ -15,6 +15,7 @@ const authSlice = createSlice({
       state.newsToken = action.payload;
       localStorage.setItem("news-token", action.payload);
     },
+    
     clearTokens: (state) => {
       state.token = null;
       state.newsToken = null;
